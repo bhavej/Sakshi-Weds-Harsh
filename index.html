@@ -235,6 +235,8 @@
     .bless__cat { font-family: var(--display); font-size: 1.35rem; color: var(--maroon); }
     .bless__gloss { display: block; margin: 2px 0 12px; font-family: var(--serif); font-style: italic; color: var(--gold); font-size: .98rem; }
     .bless p { margin: 0; font-size: .95rem; line-height: 1.6; } .bless p .muted { color: var(--muted); }
+    .bless .nm { display: block; padding: 5px 0 5px 14px; text-indent: -14px; }
+    .bless .nm + .nm { border-top: 1px solid rgba(184,138,62,.16); }
     .quote { max-width: 60ch; margin: 42px auto 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem,3vw,1.6rem); color: var(--maroon); }
     .quote.deva { font-family: var(--body); font-style: normal; }
     .quote-by { text-align: center; margin-top: 6px; color: var(--muted); font-size: .9rem; }
@@ -783,6 +785,13 @@
           items.forEach(function (el) { io.observe(el); });
         } else { items.forEach(function (el) { el.classList.add("in"); }); }
       }
+      /* families: one name per line */
+      document.querySelectorAll(".bless p .l-en, .bless p .l-hi").forEach(function (sp) {
+        var html = sp.innerHTML;
+        if (html.indexOf(" \u00b7 ") === -1) return;
+        sp.innerHTML = html.split(" \u00b7 ").map(function (x) { return '<span class="nm">' + x + "</span>"; }).join("");
+      });
+
       initReveal();
 
       /* save the date */
