@@ -166,7 +166,7 @@
     .hero__scene { display: block; margin: 12px auto 0; width: auto; max-width: min(86%, 400px); max-height: 380px;
       filter: drop-shadow(0 22px 32px rgba(120,40,40,.18)); }
     .hero__sub { font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem,3.4vw,1.7rem); color: var(--rose-deep); margin-top: 2px; }
-    .hero__date { font-size: clamp(1.05rem,2.6vw,1.3rem); color: var(--ink); margin-top: 10px; }
+    .hero__date { display: inline-block; font-family: var(--display); font-size: clamp(1.3rem,3.4vw,1.95rem); color: var(--maroon); margin-top: 12px; padding-bottom: 7px; border-bottom: 2px solid var(--marigold); letter-spacing: .01em; }
     .hero__place { color: var(--muted); }
     .hero__actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 
@@ -179,22 +179,18 @@
 
     /* ============ invite ============ */
     .card {
-      position: relative; max-width: 780px; margin: 30px auto 0; padding: clamp(28px,5vw,54px);
-      background: linear-gradient(180deg, #fffdf7, #fdf6e8); border: 1px solid #e9d6b2; box-shadow: var(--soft); text-align: center;
+      position: relative; max-width: 720px; margin: 34px auto 0; padding: clamp(38px,6vw,70px) clamp(26px,5vw,60px);
+      background: #fffdf8; border: 1px solid rgba(184,138,62,.26); box-shadow: 0 26px 64px rgba(90,22,32,.10); text-align: center;
     }
-    .card::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(184,138,62,.35); pointer-events: none; }
-    .card .fc { position: absolute; width: 120px; z-index: 1; }
-    .card .fc.tl { top: -26px; left: -26px; } .card .fc.tr { top: -26px; right: -26px; transform: scaleX(-1); }
-    .card .fc.bl { bottom: -26px; left: -26px; transform: scaleY(-1); } .card .fc.br { bottom: -26px; right: -26px; transform: scale(-1); }
-    .letter .lead { font-family: var(--serif); font-size: clamp(1.15rem,2.8vw,1.45rem); line-height: 1.75; color: var(--maroon); }
+    .letter .lead { font-family: var(--serif); font-size: clamp(1.1rem,2.6vw,1.35rem); line-height: 1.8; color: var(--rose-deep); max-width: 46ch; margin: 0 auto; }
     .letter .lead.deva { font-family: var(--body); font-weight: 400; }
-    .couple { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(8px,3vw,24px); margin: 30px 0 8px; }
+    .couple { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(8px,3vw,28px); margin: clamp(32px,5vw,48px) 0 10px; padding-top: clamp(28px,4vw,42px); border-top: 1px solid rgba(184,138,62,.22); }
     .person__hon { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 1rem; }
     .person__name { font-family: var(--display); font-size: clamp(1.7rem,5vw,2.6rem); color: var(--maroon); }
     .person__name .l-en { font-family: var(--serif); font-weight: 600; }
     .person__lineage { margin-top: 8px; font-size: .88rem; color: var(--muted); line-height: 1.5; }
     .couple__join { font-family: var(--script); font-size: clamp(2rem,6vw,3rem); color: var(--marigold); }
-    .letter .close { margin-top: 20px; color: var(--ink); }
+    .letter .close { margin-top: clamp(24px,4vw,34px); color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 1.02rem; }
 
     /* ============ countdown ============ */
     .countdown { background: linear-gradient(90deg, #e4912e, #efb152); color: #5a1620; }
@@ -205,15 +201,24 @@
     .cd-unit { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: #7c3a1a; }
 
     /* ============ rituals ============ */
-    .rites { display: grid; gap: clamp(30px,5vw,56px); margin-top: 44px; }
+    .rites { display: grid; gap: clamp(50px,8vw,92px); margin-top: 40px; }
+    .day { display: grid; gap: clamp(26px,5vw,50px); }
+    .day__head { display: flex; align-items: center; justify-content: center; gap: 16px; }
+    .day__head::before, .day__head::after { content: ""; height: 1px; flex: 1 1 30px; max-width: 140px;
+      background: linear-gradient(90deg, transparent, rgba(184,138,62,.55)); }
+    .day__head::after { transform: scaleX(-1); }
+    .day__num { font-family: var(--display); font-weight: 600; font-size: clamp(3rem,10vw,4.6rem); line-height: .82; color: var(--maroon); }
+    .day__meta { display: flex; flex-direction: column; text-align: left; }
+    .day__dow { font-family: var(--display); font-size: clamp(1.3rem,3.4vw,1.8rem); color: var(--rose-deep); line-height: 1.08; }
+    .day__mon { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: clamp(.95rem,2.4vw,1.15rem); letter-spacing: .03em; }
     .rite { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(18px,4vw,46px); }
-    .rite:nth-child(even) .rite__art { order: 2; }
+    .day .rite:nth-of-type(even) .rite__art { order: 2; }
     .rite__art { position: relative; display: grid; place-items: center; }
-    .rite__art img { display: block; width: auto; max-width: 100%; max-height: 440px; height: auto;
+    .rite__art img { display: block; width: auto; max-width: 100%; max-height: 360px; height: auto;
       filter: drop-shadow(0 20px 26px rgba(120,40,40,.16)); }
-    .rite__day { font-family: var(--serif); font-style: italic; color: var(--rose-deep); font-size: 1.1rem; }
-    .rite__name { font-family: var(--display); color: var(--maroon); font-size: clamp(1.6rem,4vw,2.3rem); margin: 2px 0 6px; }
-    .rite__time { color: var(--ink); } .rite__time .muted { color: var(--muted); display: block; font-size: .92rem; }
+    .rite__name { font-family: var(--display); color: var(--maroon); font-size: clamp(1.6rem,4vw,2.3rem); margin: 0 0 6px; }
+    .rite__time { font-family: var(--serif); font-weight: 600; color: var(--rose-deep); font-size: 1.1rem; }
+    .rite__time .muted { color: var(--muted); font-weight: 400; display: block; font-size: .92rem; }
     .rite__text { max-width: 44ch; }
     .rite--star .rite__name { color: var(--rose-deep); }
     .venue-line { margin: 40px auto 0; text-align: center; color: var(--muted); }
@@ -255,12 +260,14 @@
     @keyframes flicker { 0%{ transform: scale(1) rotate(-2deg);} 100%{ transform: scale(1.07) rotate(2deg);} }
 
     @media (max-width: 760px) {
-      .rites { gap: 0; }
-      .rite { grid-template-columns: 1fr; gap: 6px; text-align: center; padding: 26px 0; }
+      .rites { gap: clamp(34px,8vw,46px); }
+      .day { gap: 0; }
+      .day__head { margin-bottom: 14px; }
+      .rite { grid-template-columns: 1fr; gap: 6px; text-align: center; padding: 24px 0; }
       .rite + .rite { border-top: 1px solid rgba(184,138,62,.28); }
       .rite__text { order: 0; max-width: none; }
-      .rite__art { order: 1; max-width: 330px; margin: 4px auto 0; }
-      .rite:nth-child(even) .rite__art { order: 1; }
+      .rite__art { order: 1; max-width: 300px; margin: 6px auto 0; }
+      .day .rite:nth-of-type(even) .rite__art { order: 1; }
       .cover__door--l .fc.b, .cover__door--r .fc.b { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -588,10 +595,8 @@
         <img class="divider" src="assets/divider.svg" alt="" style="color:var(--gold)">
 
         <div class="card letter reveal">
-          <img class="fc tl" src="assets/floral-corner.svg" alt=""><img class="fc tr" src="assets/floral-corner.svg" alt="">
-          <img class="fc bl" src="assets/floral-corner.svg" alt=""><img class="fc br" src="assets/floral-corner.svg" alt="">
-          <p class="lead l-en">Dear loved ones — an hour of joy has come to our home, and with it the longing to welcome you. With glad hearts and eager eyes, we await your presence in this time of happiness. Grace us, in person, with your blessings. The occasion is of our beloved daughter…</p>
-          <p class="lead deva l-hi">स्नेही स्वजन, हमारे घर आँगन में अवसर आया है आपके स्वागत का। हर्षित मन, उत्सुक नयन, आनन्द की इस बेला में आपका सानिध्य पाने का। इस मंगलमय अवसर पर अपने प्रत्यक्ष आशीर्वचनों से अलंकृत कर, हमें अनुग्रहित करें। प्रसंग है, हमारी लाड़ली…</p>
+          <p class="lead l-en">An hour of joy has come to our home. Grace us, in person, with your blessings — for our beloved daughter…</p>
+          <p class="lead deva l-hi">हमारे घर आँगन में आनन्द की बेला आई है। इस मंगलमय अवसर पर पधारकर अपने आशीर्वाद से हमें अनुग्रहित करें — प्रसंग है, हमारी लाड़ली…</p>
           <div class="couple">
             <div class="person">
               <div class="person__hon"><span class="l-en">Āyushmati</span><span class="l-hi">आयुष्मति</span></div>
@@ -617,8 +622,6 @@
         <div class="cd-grid" aria-live="polite">
           <div><span class="cd-num" id="cd-d">—</span><span class="cd-unit"><span class="l-en">Days</span><span class="l-hi">दिन</span></span></div>
           <div><span class="cd-num" id="cd-h">—</span><span class="cd-unit"><span class="l-en">Hours</span><span class="l-hi">घंटे</span></span></div>
-          <div><span class="cd-num" id="cd-m">—</span><span class="cd-unit"><span class="l-en">Minutes</span><span class="l-hi">मिनट</span></span></div>
-          <div><span class="cd-num" id="cd-s">—</span><span class="cd-unit"><span class="l-en">Seconds</span><span class="l-hi">सेकंड</span></span></div>
         </div>
       </div>
     </section>
@@ -631,77 +634,89 @@
         <img class="divider" src="assets/divider.svg" alt="" style="color:var(--gold)">
 
         <div class="rites">
-          <article class="rite reveal">
-            <div class="rite__art"><img src="assets/events/ganesh.png" alt="Sakshi and Harsh at the Ganesh Pujan"></div>
-            <div class="rite__text">
-              <p class="rite__day"><span class="l-en">Monday · 18 January</span><span class="l-hi">सोमवार · 18 जनवरी</span></p>
-              <h3 class="rite__name"><span class="l-en">Ganesh Pujan</span><span class="l-hi">श्री गणेश पूजन</span></h3>
-              <p class="rite__time"><span class="l-en">9:00 AM</span><span class="l-hi">प्रातः 9 बजे</span></p>
+          <div class="day">
+            <div class="day__head reveal">
+              <span class="day__num">18</span>
+              <span class="day__meta">
+                <span class="day__dow"><span class="l-en">Monday</span><span class="l-hi">सोमवार</span></span>
+                <span class="day__mon"><span class="l-en">January 2027</span><span class="l-hi">जनवरी 2027</span></span>
+              </span>
             </div>
-          </article>
 
-          <article class="rite reveal">
-            <div class="rite__art"><img src="assets/events/haldi.png" alt="Haldi ceremony of the couple"></div>
-            <div class="rite__text">
-              <p class="rite__day"><span class="l-en">Monday · 18 January</span><span class="l-hi">सोमवार · 18 जनवरी</span></p>
-              <h3 class="rite__name"><span class="l-en">Haldi</span><span class="l-hi">हल्दी</span></h3>
-              <p class="rite__time"><span class="l-en">11:30 AM</span><span class="l-hi">प्रातः 11:30 बजे</span></p>
-            </div>
-          </article>
+            <article class="rite reveal">
+              <div class="rite__art"><img src="assets/events/ganesh.png" alt="Sakshi and Harsh at the Ganesh Pujan"></div>
+              <div class="rite__text">
+                <h3 class="rite__name"><span class="l-en">Ganesh Pujan</span><span class="l-hi">श्री गणेश पूजन</span></h3>
+                <p class="rite__time"><span class="l-en">9:00 AM</span><span class="l-hi">प्रातः 9 बजे</span></p>
+              </div>
+            </article>
 
-          <article class="rite reveal">
-            <div class="rite__art"><img src="assets/events/tilak.png" alt="Sakshi and Harsh at the Tilak"></div>
-            <div class="rite__text">
-              <p class="rite__day"><span class="l-en">Monday · 18 January</span><span class="l-hi">सोमवार · 18 जनवरी</span></p>
-              <h3 class="rite__name"><span class="l-en">Tilak</span><span class="l-hi">तिलक चढ़ी</span></h3>
-              <p class="rite__time"><span class="l-en">2:00 PM</span><span class="l-hi">दोपहर 2 बजे</span></p>
-            </div>
-          </article>
+            <article class="rite reveal">
+              <div class="rite__art"><img src="assets/events/haldi.png" alt="Haldi ceremony of the couple"></div>
+              <div class="rite__text">
+                <h3 class="rite__name"><span class="l-en">Haldi</span><span class="l-hi">हल्दी</span></h3>
+                <p class="rite__time"><span class="l-en">11:30 AM</span><span class="l-hi">प्रातः 11:30 बजे</span></p>
+              </div>
+            </article>
 
-          <article class="rite reveal">
-            <div class="rite__art"><img src="assets/events/mayra.png" alt="Sakshi and Harsh at the Mayra"></div>
-            <div class="rite__text">
-              <p class="rite__day"><span class="l-en">Monday · 18 January</span><span class="l-hi">सोमवार · 18 जनवरी</span></p>
-              <h3 class="rite__name"><span class="l-en">Mayra</span><span class="l-hi">मायरा</span></h3>
-              <p class="rite__time"><span class="l-en">3:00 PM</span><span class="l-hi">दोपहर 3 बजे</span></p>
-            </div>
-          </article>
+            <article class="rite reveal">
+              <div class="rite__art"><img src="assets/events/tilak.png" alt="Sakshi and Harsh at the Tilak"></div>
+              <div class="rite__text">
+                <h3 class="rite__name"><span class="l-en">Tilak</span><span class="l-hi">तिलक चढ़ी</span></h3>
+                <p class="rite__time"><span class="l-en">2:00 PM</span><span class="l-hi">दोपहर 2 बजे</span></p>
+              </div>
+            </article>
 
-          <article class="rite reveal">
-            <div class="rite__art"><img src="assets/events/dj.png" alt="Sakshi and Harsh at the DJ night"></div>
-            <div class="rite__text">
-              <p class="rite__day"><span class="l-en">Monday · 18 January</span><span class="l-hi">सोमवार · 18 जनवरी</span></p>
-              <h3 class="rite__name"><span class="l-en">DJ Night</span><span class="l-hi">डीजे नाईट</span></h3>
-              <p class="rite__time"><span class="l-en">7:00 PM</span><span class="l-hi">शाम 7:00 बजे</span></p>
-            </div>
-          </article>
+            <article class="rite reveal">
+              <div class="rite__art"><img src="assets/events/mayra.png" alt="Sakshi and Harsh at the Mayra"></div>
+              <div class="rite__text">
+                <h3 class="rite__name"><span class="l-en">Mayra</span><span class="l-hi">मायरा</span></h3>
+                <p class="rite__time"><span class="l-en">3:00 PM</span><span class="l-hi">दोपहर 3 बजे</span></p>
+              </div>
+            </article>
 
-          <article class="rite reveal">
-            <div class="rite__art"><img src="assets/events/baraat.png" alt="Sakshi and Harsh at the Baraat welcome"></div>
-            <div class="rite__text">
-              <p class="rite__day"><span class="l-en">Tuesday · 19 January</span><span class="l-hi">मंगलवार · 19 जनवरी</span></p>
-              <h3 class="rite__name"><span class="l-en">Baraat Welcome</span><span class="l-hi">बारात स्वागत</span></h3>
-              <p class="rite__time"><span class="l-en">11:30 AM</span><span class="l-hi">प्रातः 11:30 बजे</span></p>
-            </div>
-          </article>
+            <article class="rite reveal">
+              <div class="rite__art"><img src="assets/events/dj.png" alt="Sakshi and Harsh at the DJ night"></div>
+              <div class="rite__text">
+                <h3 class="rite__name"><span class="l-en">DJ Night</span><span class="l-hi">डीजे नाईट</span></h3>
+                <p class="rite__time"><span class="l-en">7:00 PM</span><span class="l-hi">शाम 7:00 बजे</span></p>
+              </div>
+            </article>
+          </div>
 
-          <article class="rite rite--star reveal">
-            <div class="rite__art"><img src="assets/events/wedding.png" alt="The wedding — the couple beneath the mandap"></div>
-            <div class="rite__text">
-              <p class="rite__day"><span class="l-en">Tuesday · 19 January</span><span class="l-hi">मंगलवार · 19 जनवरी</span></p>
-              <h3 class="rite__name"><span class="l-en">Paanigrahan Sanskar</span><span class="l-hi">पाणिग्रहण संस्कार</span></h3>
-              <p class="rite__time"><span class="l-en">Afternoon <span class="muted">The wedding ceremony</span></span><span class="l-hi">दोपहर में <span class="muted">विवाह संस्कार</span></span></p>
+          <div class="day">
+            <div class="day__head reveal">
+              <span class="day__num">19</span>
+              <span class="day__meta">
+                <span class="day__dow"><span class="l-en">Tuesday</span><span class="l-hi">मंगलवार</span></span>
+                <span class="day__mon"><span class="l-en">January 2027</span><span class="l-hi">जनवरी 2027</span></span>
+              </span>
             </div>
-          </article>
 
-          <article class="rite rite--star reveal">
-            <div class="rite__art"><img src="assets/events/ashirvad.png" alt="Sakshi and Harsh at the blessings and feast"></div>
-            <div class="rite__text">
-              <p class="rite__day"><span class="l-en">Tuesday · 19 January</span><span class="l-hi">मंगलवार · 19 जनवरी</span></p>
-              <h3 class="rite__name"><span class="l-en">Blessings &amp; Feast</span><span class="l-hi">आशीर्वाद एवं स्वरुचि भोज</span></h3>
-              <p class="rite__time"><span class="l-en">From 11:30 AM, till you arrive</span><span class="l-hi">प्रातः 11:30 बजे से आपके आगमन तक</span></p>
-            </div>
-          </article>
+            <article class="rite reveal">
+              <div class="rite__art"><img src="assets/events/baraat.png" alt="Sakshi and Harsh at the Baraat welcome"></div>
+              <div class="rite__text">
+                <h3 class="rite__name"><span class="l-en">Baraat Welcome</span><span class="l-hi">बारात स्वागत</span></h3>
+                <p class="rite__time"><span class="l-en">11:30 AM</span><span class="l-hi">प्रातः 11:30 बजे</span></p>
+              </div>
+            </article>
+
+            <article class="rite rite--star reveal">
+              <div class="rite__art"><img src="assets/events/wedding.png" alt="The wedding — the couple beneath the mandap"></div>
+              <div class="rite__text">
+                <h3 class="rite__name"><span class="l-en">Paanigrahan Sanskar</span><span class="l-hi">पाणिग्रहण संस्कार</span></h3>
+                <p class="rite__time"><span class="l-en">Afternoon <span class="muted">The wedding ceremony</span></span><span class="l-hi">दोपहर में <span class="muted">विवाह संस्कार</span></span></p>
+              </div>
+            </article>
+
+            <article class="rite rite--star reveal">
+              <div class="rite__art"><img src="assets/events/ashirvad.png" alt="Sakshi and Harsh at the blessings and feast"></div>
+              <div class="rite__text">
+                <h3 class="rite__name"><span class="l-en">Blessings &amp; Feast</span><span class="l-hi">आशीर्वाद एवं स्वरुचि भोज</span></h3>
+                <p class="rite__time"><span class="l-en">From 11:30 AM, till you arrive</span><span class="l-hi">प्रातः 11:30 बजे से आपके आगमन तक</span></p>
+              </div>
+            </article>
+          </div>
         </div>
 
         <p class="venue-line"><span class="l-en">Wedding venue:</span><span class="l-hi">विवाह स्थल:</span> <b><span class="l-en">Mahavir Bagh, Indore (M.P.)</span><span class="l-hi">महावीर बाग, इंदौर (म.प्र.)</span></b></p>
@@ -718,12 +733,6 @@
           <div class="bless reveal"><div class="bless__cat"><span class="l-en">Vinīt</span><span class="l-hi">विनीत</span></div><span class="bless__gloss"><span class="l-en">Humbly, the hosts</span><span class="l-hi">सादर निमंत्रक</span></span><p><span class="l-en">Smt. Jwalabai Mogara<br>Rajendra &amp; Smt. Sunita Mogara</span><span class="l-hi">श्रीमती ज्वालाबाई मोगरा<br>राजेन्द्र &amp; सौ. सुनीता मोगरा</span></p></div>
           <div class="bless reveal"><div class="bless__cat"><span class="l-en">Divya Āshīsh</span><span class="l-hi">दिव्य आशीष</span></div><span class="bless__gloss"><span class="l-en">In loving memory</span><span class="l-hi">स्मृति शेष</span></span><p><span class="l-en">Late Shri Manaklal ji Mogara</span><span class="l-hi">स्व. श्री माणकलाल जी मोगरा</span></p></div>
           <div class="bless reveal"><div class="bless__cat"><span class="l-en">Vishesh Āgrah</span><span class="l-hi">विशेष आग्रह</span></div><span class="bless__gloss"><span class="l-en">With special warmth</span><span class="l-hi">विशेष स्नेह</span></span><p><span class="l-en">Bhavesh Mogara · Muskan Mogara</span><span class="l-hi">भावेश मोगरा · मुस्कान मोगरा</span></p></div>
-          <div class="bless reveal"><div class="bless__cat"><span class="l-en">Uttarkānkshī</span><span class="l-hi">उत्तरकांक्षी</span></div><span class="bless__gloss"><span class="l-en">Eagerly awaiting you</span><span class="l-hi">आपकी प्रतीक्षा में</span></span><p><span class="l-en">Premkumar – Late Smt. Shantabai · Mukesh Kumar – Smt. Rajkumari · Gautam Kumar – Smt. Manju · Pritam Mogara · Manoj – Smt. Pinky · Lokesh – Smt. Divya · Kanishk – Smt. Neha · Vidit, Aastha, Saloni, Saumya <span class="muted">&amp; the entire Mogara family</span></span><span class="l-hi">प्रेमकुमार – स्व. श्रीमती शांताबाई · मुकेश कुमार – सौ. राजकुमारी · गौतम कुमार – सौ. मंजु · प्रीतम मोगरा · मनोज – सौ. पिंकी · लोकेश – सौ. दिव्या · कनिष्क – सौ. नेहा · विदित, आस्था, सलोनी, सौम्या <span class="muted">एवं समस्त मोगरा परिवार</span></span></p></div>
-          <div class="bless reveal"><div class="bless__cat"><span class="l-en">Darshanābhilāshī</span><span class="l-hi">दर्शनाभिलाषी</span></div><span class="bless__gloss"><span class="l-en">Longing to see you</span><span class="l-hi">दर्शन के अभिलाषी</span></span><p><span class="l-en">Sujanmal ji Mogara · Samarthmal ji Mogara · Amritlal ji Mogara · Narendra ji Mogara · Sheetal ji Mogara</span><span class="l-hi">सुजानमल जी मोगरा · समरथमल जी मोगरा · अमृतलाल जी मोगरा · नरेन्द्र जी मोगरा · शीतल जी मोगरा</span></p></div>
-          <div class="bless bless--wide reveal"><div class="bless__cat"><span class="l-en">Swāgatātur</span><span class="l-hi">स्वागतातुर</span></div><span class="bless__gloss"><span class="l-en">Waiting to welcome you</span><span class="l-hi">स्वागत हेतु आतुर</span></span><p><span class="l-en">Smt. Dallu Bai – Late Shri Roopchand ji Chandragautriya, Runija · Smt. Ramlabai – Shri Babulal ji Munat, Ratlam · Smt. Chandanbala – Shri Lekhraj ji Kataria, Dag · Smt. Anita – Shri Mahesh ji Chaudhary, Agar · Smt. Rashmi – Shri Sandeep ji Mehta, Bengaluru</span><span class="l-hi">श्रीमती दल्लु बाई – स्व. श्री रूपचंद जी चन्द्रगौत्रीय, रूनिजा · सौ. रमलाबाई – श्री बाबुलाल जी मुणत, रतलाम · सौ. चन्दनबाला – श्री लेखराज जी कटारिया, डग · सौ. अनिता – श्री महेश जी चौधरी, आगर · सौ. रश्मी – श्री संदीप जी मेहता, बेंगलोर</span></p></div>
-          <div class="bless reveal"><div class="bless__cat"><span class="l-en">Nanihāl Paksh</span><span class="l-hi">ननिहाल पक्ष</span></div><span class="bless__gloss"><span class="l-en">The maternal family</span><span class="l-hi">मामा पक्ष</span></span><p><span class="l-en">Late Shri Shankarlal ji, Late Shri Fatehlal ji, Ashok ji, Suresh ji, Ramesh ji, Rakesh ji <span class="muted">&amp; the entire Jain family — Hannikheda-wale, Chaumehla (Raj.)</span></span><span class="l-hi">स्व. श्री शंकरलाल जी, स्व. श्री फतेहलाल जी, अशोक जी, सुरेश जी, रमेश जी, राकेश जी <span class="muted">एवं समस्त जैन परिवार — हन्नीखेड़ा वाले, चौमेहला (राज.)</span></span></p></div>
-          <div class="bless reveal"><div class="bless__cat"><span class="l-en">Chahal-Pahal</span><span class="l-hi">चहल-पहल</span></div><span class="bless__gloss"><span class="l-en">The little ones</span><span class="l-hi">नन्हे-मुन्ने</span></span><p><span class="l-en">Sayam · Sarthak · Garvit · Mokshit · Prashvi</span><span class="l-hi">सयंम · सार्थक · गर्वीत · मोक्षित · प्राश्वी</span></p></div>
-          <div class="bless bless--wide reveal"><div class="bless__cat"><span class="l-en">The Baraat</span><span class="l-hi">बारात</span></div><span class="bless__gloss"><span class="l-en">The groom's procession</span><span class="l-hi">वर पक्ष</span></span><p><span class="l-en">Shah ji Shriman Madanlal ji, Rajmal ji, Lekhraj ji, Saubhagmal ji, Dilip ji &amp; the entire Kataria family (Dag-wale) will arrive from Indore on Tuesday, 19 January 2027.</span><span class="l-hi">शाह जी श्रीमान मदनलाल जी, राजमल जी, लेखराज जी, सौभागमल जी, दिलीप जी एवं समस्त कटारिया परिवार (डग वाले) इंदौर से दि. 19 जनवरी 2027, मंगलवार को पधारेंगे।</span></p></div>
         </div>
         <p class="quote l-en reveal">“Your presence and blessings are the most precious gift we could receive.”</p>
         <p class="quote deva l-hi reveal">“आपकी उपस्थिति और आशीर्वाद ही हमारे लिए सबसे अनमोल उपहार है।”</p>
@@ -784,12 +793,11 @@
 
       /* countdown */
       var t = new Date(2027, 0, 19, 11, 30, 0).getTime();
-      var f = { d: document.getElementById("cd-d"), h: document.getElementById("cd-h"), m: document.getElementById("cd-m"), s: document.getElementById("cd-s") };
-      function pad(n){ return (n < 10 ? "0" : "") + n; }
+      var f = { d: document.getElementById("cd-d"), h: document.getElementById("cd-h") };
       function tick(){ var l = Math.max(0, t - Date.now()); var x = Math.floor(l/1000);
-        f.d.textContent = Math.floor(x/86400); f.h.textContent = pad(Math.floor((x%86400)/3600));
-        f.m.textContent = pad(Math.floor((x%3600)/60)); f.s.textContent = pad(x%60); }
-      tick(); setInterval(tick, 1000);
+        if (f.d) f.d.textContent = Math.floor(x/86400);
+        if (f.h) f.h.textContent = Math.floor((x%86400)/3600); }
+      tick(); setInterval(tick, 60000);
 
       /* reveal one-by-one */
       var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
